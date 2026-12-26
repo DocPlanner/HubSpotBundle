@@ -34,7 +34,10 @@ final class HubSpotBundleTest extends TestCase
 		$factory = $container->get('hubspot');
 		self::assertInstanceOf(ProxyAwareFactory::class, $factory);
 		$client = new \ReflectionProperty(ProxyAwareFactory::class, 'client');
-		$client->setAccessible(true);
+		if (\PHP_VERSION_ID < 80100)
+		{
+			$client->setAccessible(true);
+		}
 		self::assertInstanceOf(ProxyClient::class, $client->getValue($factory));
 	}
 }
