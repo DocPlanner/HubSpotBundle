@@ -35,6 +35,9 @@ jobs:
           - name: Symfony 6.4
             php: '8.2'
             pins: symfony/config:6.4.* symfony/dependency-injection:6.4.* symfony/http-kernel:6.4.* symfony/yaml:6.4.*
+          - name: Symfony 7.4
+            php: '8.2'
+            pins: symfony/config:7.4.* symfony/dependency-injection:7.4.* symfony/http-kernel:7.4.* symfony/yaml:7.4.*
           - name: latest deps
             php: '8.3'
     env:
